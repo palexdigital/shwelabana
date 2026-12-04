@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shwelabana — Die for the kids</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-announcement: #dfd8cc;
+      --text-announcement: #3d3932;
+      --bg-header: #0b0b0b;
+      --text-header: #ffffff;
+      --text-header-muted: #d4d4d4;
+      --bg-page: #ffffff;
+      --bg-card: #f6f6f6;
+      --bg-subtle: #fafafa;
+      --text-primary: #141414;
+      --text-secondary: #686868;
+      --text-muted: #8c8c8c;
+      --border-light: #e6e6e6;
+      --border-dark: #262626;
+      --accent-black: #0a0a0a;
+      --accent-hover: #2c2c2c;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --container-max: 1360px;
+      --transition-fast: 0.2s ease;
+      --transition-smooth: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ==========================================================================
+       2. ANNOUNCEMENT BAR (Matches warm beige top strip in screenshot)
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--bg-announcement);
+      color: var(--text-announcement);
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      position: relative;
+      z-index: 60;
+    }
+
+    .announcement-btn {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-announcement);
+      opacity: 0.75;
+      transition: opacity var(--transition-fast);
+    }
+
+    .announcement-btn:hover {
+      opacity: 1;
+    }
+
+    .announcement-text {
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION (Solid black bar, left links, center logo, right icons)
+       ========================================================================== */
+    .site-header {
+      background-color: var(--bg-header);
+      color: var(--text-header);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 76px;
+      padding: 0 36px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-header-muted);
+      letter-spacing: 0.01em;
+      padding: 6px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background-color: #ffffff;
+    }
+
+    .chevron-icon {
+      width: 10px;
+      height: 10px;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-item:hover .chevron-icon,
+    .nav-item.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Menus */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 210px;
+      background-color: #121212;
+      border: 1px solid #2a2a2a;
+      padding: 10px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all var(--transition-fast);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      z-index: 70;
+    }
+
+    .nav-item:hover .dropdown-menu,
+    .nav-item.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-link {
+      display: block;
+      padding: 9px 20px;
+      font-size: 0.78rem;
+      color: #d4d4d4;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .dropdown-link:hover {
+      background-color: #1f1f1f;
+      color: #ffffff;
+    }
+
+    /* Center Brand Logo */
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .brand-logo-img {
+      max-height: 36px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 2px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .brand-subtext {
+      font-size: 0.42rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: #bdbdbd;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Right Utility Icons */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      opacity: 0.9;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.6;
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -3px;
+      right: -5px;
+      background-color: #ffffff;
+      color: #0b0b0b;
+      font-size: 0.6rem;
+      font-weight: 700;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    .badge-count.hidden {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Search Overlay Bar */
+    .search-bar-overlay {
+      background-color: #111111;
+      border-top: 1px solid #242424;
+      padding: 16px 36px;
+      display: none;
+    }
+
+    .search-bar-overlay.active {
+      display: block;
+    }
+
+    .search-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #555555;
+      padding-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #888888;
+    }
+
+    /* ==========================================================================
+       4. HERO BANNER & MARQUEE TICKER (Matches screenshot proportions)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background-color: #161616;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.08) 0%,
+        rgba(0, 0, 0, 0.15) 55%,
+        rgba(0, 0, 0, 0.62) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #ffffff;
+      z-index: 2;
+      width: 90%;
+      max-width: 480px;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-subtitle {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 11px 28px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-hero:hover {
+      background-color: #242424;
+      transform: translateY(-1px);
+    }
+
+    /* Infinite Black Ticker Strip ("New Drop Today") */
+    .marquee-strip {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid #1b1b1b;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0 34px;
+      color: #f2f2f2;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       5. EDITORIAL INTRO & BESTSELLERS GRID
+       ========================================================================== */
+    .welcome-section {
+      padding: 64px 24px 42px;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .welcome-heading {
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .welcome-copy {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .section-block {
+      padding: 20px 0 68px;
+    }
+
+    .section-header-center {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    /* 5-Column Product Grid matching screenshot */
+    .products-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .products-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      group: card;
+    }
+
+    .product-media {
+      position: relative;
+      background-color: var(--bg-card);
+      aspect-ratio: 4 / 4.7;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .wishlist-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222222;
+      z-index: 3;
+      transition: transform var(--transition-fast);
+    }
+
+    .wishlist-toggle:hover {
+      transform: scale(1.12);
+    }
+
+    .wishlist-toggle.active svg {
+      fill: #111111;
+      stroke: #111111;
+    }
+
+    .quick-add-btn {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background-color: rgba(11, 11, 11, 0.92);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all var(--transition-fast);
+      z-index: 3;
+    }
+
+    .product-card:hover .quick-add-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quick-add-btn:hover {
+      background-color: #000000;
+    }
+
+    .product-title {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: opacity var(--transition-fast);
+    }
+
+    .product-title:hover {
+      text-decoration: underline;
+    }
+
+    .product-price {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. ADDITIONAL HOMEPAGE SECTIONS (Collections, Campaign Video, Editorial)
+       ========================================================================== */
+    .collections-banner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .collection-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: #161616;
+      cursor: pointer;
+    }
+
+    .collection-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .collection-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .collection-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: #ffffff;
+    }
+
+    .collection-tile-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .collection-tile-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .collection-tile-cta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Campaign Lookbook Video Showcase */
+    .lookbook-video-section {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      padding: 72px 0;
+      margin-top: 20px;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .video-frame {
+      position: relative;
+      background-color: #181818;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid #262626;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lookbook-copy h3 {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a3a3a3;
+      margin-bottom: 12px;
+    }
+
+    .lookbook-copy h2 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .lookbook-copy p {
+      font-size: 0.88rem;
+      color: #c7c7c7;
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      padding: 11px 26px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-outline-light:hover {
+      background-color: #ffffff;
+      color: #0b0b0b;
+    }
+
+    .btn-solid-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0b0b0b;
+      color: #ffffff;
+      padding: 12px 26px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background-color var(--transition-fast);
+    }
+
+    .btn-solid-dark:hover {
+      background-color: #292929;
+    }
+
+    /* ==========================================================================
+       7. INNER PAGES & VIEWS (SPA Hash Routing)
+       ========================================================================== */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-hero-banner {
+      background-color: #f7f6f3;
+      border-bottom: 1px solid var(--border-light);
+      padding: 52px 24px;
+      text-align: center;
+    }
+
+    .page-hero-banner h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .page-hero-banner p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Filter Toolbar on Shop / Collections */
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 32px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 16px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      border-color: #0b0b0b;
+    }
+
+    .sort-select {
+      padding: 8px 14px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* Product Detail View */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
+      padding: 48px 0 80px;
+    }
+
+    .pdp-image-box {
+      background-color: var(--bg-card);
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+    }
+
+    .pdp-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pdp-breadcrumb {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pdp-breadcrumb a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .pdp-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .pdp-price {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .pdp-description {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .size-selector-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .size-options {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .size-btn {
+      width: 46px;
+      height: 42px;
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+
+    .size-btn:hover,
+    .size-btn.active {
+      border-color: #0b0b0b;
+      background-color: #0b0b0b;
+      color: #ffffff;
+    }
+
+    .pdp-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .pdp-actions .btn-solid-dark {
+      flex: 1;
+      height: 46px;
+    }
+
+    .pdp-wishlist-btn {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Accordion inside PDP & FAQ */
+    .accordion-item {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .accordion-item:last-child {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .accordion-content {
+      display: none;
+      padding-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+
+    /* Size Guide Table */
+    .size-table-wrap {
+      overflow-x: auto;
+      margin: 36px 0;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .size-table th,
+    .size-table td {
+      padding: 14px 18px;
+      border: 1px solid var(--border-light);
+    }
+
+    .size-table th {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .size-table tr:nth-child(even) td {
+      background-color: #fafafa;
+    }
+
+    /* Forms (Contact, Account, Newsletter) */
+    .form-card {
+      max-width: 620px;
+      margin: 48px auto 76px;
+      padding: 36px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d4d4d4;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: #0b0b0b;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      padding: 10px 14px;
+      display: none;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: #f0fdf4;
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* ==========================================================================
+       8. DRAWERS & MODALS (Cart Drawer, Wishlist Drawer, Mobile Menu)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background-color: #ffffff;
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .side-drawer.left-drawer {
+      right: auto;
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-light);
+      background-color: #fafafa;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item img {
+      width: 68px;
+      height: 82px;
+      object-fit: cover;
+      background-color: var(--bg-card);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .cart-item-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.85rem;
+    }
+
+    .qty-val {
+      padding: 0 10px;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       9. FOOTER & MANDATORY CREDIT
+       ========================================================================== */
+    .site-footer {
+      background-color: #0b0b0b;
+      color: #d4d4d4;
+      padding: 68px 0 28px;
+      font-size: 0.8rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 44px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #222222;
+    }
+
+    .footer-brand-desc {
+      color: #9e9e9e;
+      line-height: 1.7;
+      margin-top: 14px;
+      max-width: 300px;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #9e9e9e;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 12px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background-color: #161616;
+      border: 1px solid #303030;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background-color: #ffffff;
+      color: #0b0b0b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #7a7a7a;
+      font-size: 0.75rem;
+    }
+
+    .footer-credit {
+      width: 100%;
+      text-align: center;
+      padding-top: 22px;
+      margin-top: 18px;
+      border-top: 1px solid #191919;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: #8a8a8a;
+    }
+
+    .footer-credit a {
+      color: #b8b8b8;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-credit a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .products-grid-5 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .header-inner {
+        padding: 0 20px;
+      }
+      .nav-left {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-left {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .header-inner {
+        grid-template-columns: auto 1fr auto;
+      }
+      .hero-section {
+        height: 440px;
+      }
+      .collections-banner-grid,
+      .lookbook-grid,
+      .pdp-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 18px;
+      }
+      .products-grid-5,
+      .products-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .hero-section {
+        height: 390px;
+      }
+      .hero-title {
+        font-size: 1.3rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="announcement-bar" role="region" aria-label="Store Announcements">
+    <button type="button" class="announcement-btn" id="prevAnnouncement" aria-label="Previous announcement">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div class="announcement-text" id="announcementText">Johannesburg Streetwear — Drop Releases &amp; Archive</div>
+    <button type="button" class="announcement-btn" id="nextAnnouncement" aria-label="Next announcement">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       SITE HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Mobile Menu Trigger -->
+      <button type="button" class="mobile-menu-btn" id="openMobileMenu" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Left Navigation -->
+      <nav class="nav-left" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="#home" class="nav-link active" data-route="home">Home</a>
+        </div>
+
+        <div class="nav-item" id="shopByDropdownItem">
+          <a href="#shop" class="nav-link" data-route="shop">
+            Shop by
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#shop?cat=all" class="dropdown-link" data-route="shop" data-cat="all">All Pieces</a>
+            <a href="#shop?cat=tees" class="dropdown-link" data-route="shop" data-cat="tees">Graphic Tees &amp; Tops</a>
+            <a href="#shop?cat=hoodies" class="dropdown-link" data-route="shop" data-cat="hoodies">Bottoms &amp; Fleece</a>
+            <a href="#shop?cat=outerwear" class="dropdown-link" data-route="shop" data-cat="outerwear">Headwear &amp; Accessories</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#collections" class="nav-link" data-route="collections">Collections</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#our-story" class="nav-link" data-route="our-story">Our Story</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#size-guide" class="nav-link" data-route="size-guide">Size Guide</a>
+        </div>
+
+        <div class="nav-item" id="contactDropdownItem">
+          <a href="#contact" class="nav-link" data-route="contact">
+            Contact
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#contact" class="dropdown-link" data-route="contact">Customer Enquiries</a>
+            <a href="#contact?topic=shipping" class="dropdown-link" data-route="contact">Wholesale &amp; Stockists</a>
+            <a href="#contact?topic=press" class="dropdown-link" data-route="contact">Press, Styling &amp; Collaborations</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Center Logo -->
+      <a href="#home" class="brand-logo" data-route="home" aria-label="Shwelabana Home">
+        <img src="logo.png" alt="Shwelabana" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'; this.nextElementSibling.nextElementSibling.style.display='block';" />
+        <span class="brand-wordmark" style="display:none;">SHWELABANA</span>
+        <span class="brand-subtext" style="display:none;">DIE FOR THE KIDS</span>
+      </a>
+
+      <!-- Right Utility Icons (Search, Account, Wishlist, Bag) -->
+      <div class="nav-right">
+        <button type="button" class="icon-btn" id="toggleSearchBtn" aria-label="Search store">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+          </svg>
+        </button>
+
+        <a href="#account" class="icon-btn" data-route="account" aria-label="Customer Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Open Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count hidden" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count hidden" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar-overlay" id="searchOverlay">
+      <form class="search-bar-inner" id="headerSearchForm">
+        <input type="text" class="search-input" id="headerSearchInput" placeholder="Search tribute tees, 6-panel caps, camo belts..." aria-label="Search products" />
+        <button type="submit" style="color:#fff; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;">Search</button>
+        <button type="button" id="closeSearchBtn" aria-label="Close search" style="color:#999; font-size:1.2rem; padding:0 4px;">&times;</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT VIEWS
+       ======================================================================== -->
+  <main id="appRoot">
+
+    <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <img src="images01.jpg" alt="Shwelabana Die for the kids streetwear campaign" class="hero-image" />
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">DIE FOR THE KIDS.</h1>
+          <p class="hero-subtitle">Contemporary South African streetwear rooted in heritage, history, and Johannesburg street culture.</p>
+          <a href="#shop" class="btn-hero" data-route="shop">Explore Latest Drop</a>
+        </div>
+      </div>
+
+      <!-- Black Marquee Ticker -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+          <span class="marquee-item">New Drop Today</span>
+        </div>
+      </div>
+
+      <!-- Editorial Intro -->
+      <div class="welcome-section">
+        <h2 class="welcome-heading">Welcome to Shwelabana.</h2>
+        <p class="welcome-copy">
+          Founded in Johannesburg by Orebotse Diseko and Reef Sithole, Shwelabana translates South African political history, pop-culture memory, and local iconography into modern streetwear garments. From tribute pieces honouring Solomon Mahlangu, Lebo Mathosa, and Yizo Yizo to cut-and-sew headwear and accessories, every release is built as a wearable archive.
+        </p>
+      </div>
+
+      <!-- Shop our Bestsellers (5-column layout matching screenshot) -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header-center">
+            <h2 class="section-title">Shop our Bestsellers</h2>
+          </div>
+          <div class="products-grid-5" id="bestsellersGrid"></div>
+        </div>
+      </div>
+
+      <!-- Curated Collections Grid -->
+      <div class="section-block" style="padding-top: 10px;">
+        <div class="container">
+          <div class="section-header-center">
+            <h2 class="section-title">Curated Capsules</h2>
+          </div>
+          <div class="collections-banner-grid">
+            <div class="collection-tile" onclick="navigateTo('shop', { cat: 'tees' })">
+              <img src="images02.jpg" alt="Cultural and Political Tribute Graphic Tees" loading="lazy" />
+              <div class="collection-tile-overlay">
+                <span class="collection-tile-label">Capsule 01</span>
+                <h3 class="collection-tile-name">Cultural Tribute Graphic Tees</h3>
+                <span class="collection-tile-cta">Explore Tees</span>
+              </div>
+            </div>
+
+            <div class="collection-tile" onclick="navigateTo('shop', { cat: 'hoodies' })">
+              <img src="images04.jpg" alt="The Revelation & Cut-and-Sew Pieces" loading="lazy" />
+              <div class="collection-tile-overlay">
+                <span class="collection-tile-label">Capsule 02</span>
+                <h3 class="collection-tile-name">The Revelation &amp; Bottoms</h3>
+                <span class="collection-tile-cta">Explore Collection</span>
+              </div>
+            </div>
+
+            <div class="collection-tile" onclick="navigateTo('shop', { cat: 'outerwear' })">
+              <img src="images01.jpg" alt="Headwear and Camo Accessories" loading="lazy" />
+              <div class="collection-tile-overlay">
+                <span class="collection-tile-label">Capsule 03</span>
+                <h3 class="collection-tile-name">Headwear &amp; Camo Belts</h3>
+                <span class="collection-tile-cta">Explore Accessories</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Film Showcase -->
+      <section class="lookbook-video-section">
+        <div class="container">
+          <div class="lookbook-grid">
+            <div class="video-frame">
+              <video src="video.01.mp4" poster="images01.jpg" controls playsinline preload="metadata">
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <div class="lookbook-copy">
+              <h3>Season Lookbook Film</h3>
+              <h2>Living Memory. Johannesburg Craft.</h2>
+              <p>
+                Streetwear as living memory. Shwelabana’s tribute pieces honour the figures, movements, and cultural moments that shaped modern South Africa—reimagined through contemporary silhouettes, sun-faded washes, motorsport and geometric heritage details, and custom camo accessories.
+              </p>
+              <a href="#our-story" class="btn-outline-light" data-route="our-story">Discover Our Story</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: SHOP CATALOG ==================== -->
+    <section id="view-shop" class="page-view">
+      <div class="page-hero-banner">
+        <h1 id="shopPageHeading">Shop Latest Drops</h1>
+        <p>Cultural tribute graphic tees, jerseys, bottoms, sun-faded 6-panel caps, beanies, and camo belts.</p>
+      </div>
+
+      <div class="container" style="padding-bottom: 80px;">
+        <div class="shop-toolbar">
+          <div class="filter-pills" id="categoryFilterPills">
+            <button type="button" class="filter-pill active" data-cat="all">All Pieces</button>
+            <button type="button" class="filter-pill" data-cat="tees">Graphic Tees &amp; Tops</button>
+            <button type="button" class="filter-pill" data-cat="hoodies">Bottoms &amp; Fleece</button>
+            <button type="button" class="filter-pill" data-cat="outerwear">Headwear &amp; Accessories</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span id="productCountLabel" style="font-size:0.78rem; color:var(--text-secondary);"></span>
+            <select id="sortProductsSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Alphabetical: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid-4" id="shopCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: COLLECTIONS ==================== -->
+    <section id="view-collections" class="page-view">
+      <div class="page-hero-banner">
+        <h1>Collections &amp; Archive</h1>
+        <p>Seasonal drops, The Revelation collection, and historical and cultural tribute releases.</p>
+      </div>
+
+      <div class="container" style="padding: 52px 32px 84px;">
+        <div class="collections-banner-grid">
+          <div class="collection-tile" onclick="navigateTo('shop', { cat: 'all' })">
+            <img src="images01.jpg" alt="The Revelation Collection" />
+            <div class="collection-tile-overlay">
+              <span class="collection-tile-label">Featured Release</span>
+              <h3 class="collection-tile-name">The Revelation</h3>
+              <span class="collection-tile-cta">View Collection</span>
+            </div>
+          </div>
+
+          <div class="collection-tile" onclick="navigateTo('shop', { cat: 'tees' })">
+            <img src="images03.jpg" alt="Cultural and Political Tributes" />
+            <div class="collection-tile-overlay">
+              <span class="collection-tile-label">Archival Series</span>
+              <h3 class="collection-tile-name">Cultural &amp; Political Tributes</h3>
+              <span class="collection-tile-cta">Explore Tributes</span>
+            </div>
+          </div>
+
+          <div class="collection-tile" onclick="navigateTo('shop', { cat: 'outerwear' })">
+            <img src="images04.jpg" alt="Headwear, Beanies and Camo Belts" />
+            <div class="collection-tile-overlay">
+              <span class="collection-tile-label">Cut-and-Sew</span>
+              <h3 class="collection-tile-name">Headwear &amp; Camo Belts</h3>
+              <span class="collection-tile-cta">View Archive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PRODUCT DETAIL PAGE ==================== -->
+    <section id="view-product" class="page-view">
+      <div class="container" id="pdpContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: OUR STORY ==================== -->
+    <section id="view-our-story" class="page-view">
+      <div class="page-hero-banner">
+        <h1>Our Story — Shwelabana</h1>
+        <p>Translating to "Die for the kids," founded in Johannesburg by Orebotse Diseko and Reef Sithole.</p>
+      </div>
+
+      <div class="container" style="padding: 56px 32px 84px;">
+        <div class="lookbook-grid" style="margin-bottom: 56px;">
+          <div>
+            <img src="images01.jpg" alt="Shwelabana Johannesburg Streetwear Campaign" style="width:100%; aspect-ratio:4/3; object-fit:cover;" />
+          </div>
+          <div>
+            <h2 style="font-size:1.5rem; font-weight:600; margin-bottom:14px;">Heritage, History &amp; Township Pop Culture</h2>
+            <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.8; margin-bottom:16px;">
+              Founded in Johannesburg, South Africa, by Orebotse Diseko and Reef Sithole, Shwelabana (translating to "Die for the kids") draws deeply from post-apartheid South African heritage, political history, township youth culture, and local pop culture iconography.
+            </p>
+            <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.8; margin-bottom:24px;">
+              From cultural and political tribute t-shirts referencing icons such as Solomon Mahlangu, Lebo Mathosa, and Yizo Yizo to sun-faded 6-panel caps with motorsport and geometric heritage details, beanies, and camo belts, every release anchors contemporary silhouettes in South African memory.
+            </p>
+            <a href="#shop" class="btn-solid-dark" data-route="shop">Explore Latest Drop</a>
+          </div>
+        </div>
+
+        <div class="video-frame" style="max-width:920px; margin:0 auto;">
+          <video src="video.02.mp4" poster="images01.jpg" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: SIZE GUIDE ==================== -->
+    <section id="view-size-guide" class="page-view">
+      <div class="page-hero-banner">
+        <h1>Size Guide</h1>
+        <p>Measurements for Shwelabana tribute graphic tees, relaxed silhouettes, and cut-and-sew pieces.</p>
+      </div>
+
+      <div class="container" style="max-width: 880px; padding: 36px 32px 80px;">
+        <h2 style="font-size:1.1rem; font-weight:600; margin-top:16px;">Graphic T-Shirts &amp; Tops (Inches)</h2>
+        <div class="size-table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest (Pit-to-Pit)</th>
+                <th>Length (Shoulder to Hem)</th>
+                <th>Shoulder Width</th>
+                <th>Sleeve Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>S</td><td>22.5"</td><td>27.5"</td><td>21.0"</td><td>8.5"</td></tr>
+              <tr><td>M</td><td>23.5"</td><td>28.5"</td><td>22.0"</td><td>9.0"</td></tr>
+              <tr><td>L</td><td>24.5"</td><td>29.5"</td><td>23.0"</td><td>9.5"</td></tr>
+              <tr><td>XL</td><td>25.5"</td><td>30.5"</td><td>24.0"</td><td>10.0"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.1rem; font-weight:600; margin-top:28px;">Fleece, Bottoms &amp; Outerwear (Inches)</h2>
+        <div class="size-table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Chest (Pit-to-Pit)</th>
+                <th>Length</th>
+                <th>Shoulder Width</th>
+                <th>Sleeve Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>S</td><td>24.0"</td><td>26.5"</td><td>23.5"</td><td>23.0"</td></tr>
+              <tr><td>M</td><td>25.0"</td><td>27.5"</td><td>24.5"</td><td>23.5"</td></tr>
+              <tr><td>L</td><td>26.0"</td><td>28.5"</td><td>25.5"</td><td>24.0"</td></tr>
+              <tr><td>XL</td><td>27.0"</td><td>29.5"</td><td>26.5"</td><td>24.5"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: CONTACT ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="page-hero-banner">
+        <h1>Contact Shwelabana</h1>
+        <p>Johannesburg, South Africa — Customer enquiries, wholesale/stockist applications, styling, and brand collaborations.</p>
+      </div>
+
+      <div class="container">
+        <form class="form-card" id="contactForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="contactName">Full Name *</label>
+            <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactSubject">Topic</label>
+            <select id="contactSubject" class="form-control">
+              <option value="Customer Order Enquiry">Customer Order Enquiry</option>
+              <option value="Wholesale & Stockist Application">Wholesale &amp; Stockist Application</option>
+              <option value="Press & Styling Request">Press &amp; Styling Request</option>
+              <option value="Brand Collaboration">Brand Collaboration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Message *</label>
+            <textarea id="contactMessage" class="form-control" rows="5" placeholder="How can our Johannesburg team assist you?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-solid-dark" style="width:100%;">Send Message</button>
+          <div class="form-feedback" id="contactFeedback" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: ACCOUNT ==================== -->
+    <section id="view-account" class="page-view">
+      <div class="page-hero-banner">
+        <h1>Shwelabana Account</h1>
+        <p>Sign in to view saved wishlist pieces and drop preferences.</p>
+      </div>
+
+      <div class="container">
+        <form class="form-card" id="accountForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="accountEmail">Email Address *</label>
+            <input type="email" id="accountEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="accountPassword">Password *</label>
+            <input type="password" id="accountPassword" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-solid-dark" style="width:100%;">Sign In</button>
+          <div class="form-feedback" id="accountFeedback" role="alert"></div>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:14px;">
+            Note: Static storefront preview — live customer accounts and checkout require connecting a commerce backend or payment gateway.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       DRAWERS (CART, WISHLIST, MOBILE NAV)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="side-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Your Bag (<span id="drawerCartCount">0</span>)</h3>
+      <button type="button" id="closeCartBtn" aria-label="Close bag" style="font-size:1.4rem;">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600; margin-bottom:6px;">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00 USD</span>
+      </div>
+      <p style="font-size:0.73rem; color:var(--text-muted); margin-bottom:14px;">
+        Johannesburg, South Africa — Drop &amp; shipping details to be confirmed.
+      </p>
+      <button type="button" class="btn-solid-dark" id="checkoutBtn" style="width:100%;">Proceed to Checkout</button>
+      <div class="form-feedback" id="checkoutFeedback"></div>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlistDrawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <h3>Saved Wishlist</h3>
+      <button type="button" id="closeWishlistBtn" aria-label="Close wishlist" style="font-size:1.4rem;">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="side-drawer left-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <h3>Menu</h3>
+      <button type="button" id="closeMobileMenuBtn" aria-label="Close menu" style="font-size:1.4rem;">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul style="display:flex; flex-direction:column; gap:16px; font-size:0.95rem; font-weight:500;">
+        <li><a href="#home" data-route="home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#shop" data-route="shop" class="mobile-nav-link">Shop Latest Drop</a></li>
+        <li><a href="#shop?cat=tees" data-route="shop" data-cat="tees" class="mobile-nav-link">— Graphic Tees &amp; Tops</a></li>
+        <li><a href="#shop?cat=hoodies" data-route="shop" data-cat="hoodies" class="mobile-nav-link">— Bottoms &amp; Fleece</a></li>
+        <li><a href="#shop?cat=outerwear" data-route="shop" data-cat="outerwear" class="mobile-nav-link">— Headwear &amp; Accessories</a></li>
+        <li><a href="#collections" data-route="collections" class="mobile-nav-link">Collections</a></li>
+        <li><a href="#our-story" data-route="our-story" class="mobile-nav-link">Our Story</a></li>
+        <li><a href="#size-guide" data-route="size-guide" class="mobile-nav-link">Size Guide</a></li>
+        <li><a href="#contact" data-route="contact" class="mobile-nav-link">Contact</a></li>
+        <li><a href="#account" data-route="account" class="mobile-nav-link">Account</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       FOOTER & MANDATORY CREDIT
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="font-size:1.75rem;">SHWELABANA</span>
+          <div class="brand-subtext" style="margin-bottom:12px;">DIE FOR THE KIDS</div>
+          <p class="footer-brand-desc">
+            Contemporary South African streetwear founded in Johannesburg by Orebotse Diseko and Reef Sithole, rooted in heritage, history, and street culture.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#shop" data-route="shop">Shop Latest Drop</a></li>
+            <li><a href="#shop?cat=tees" data-route="shop" data-cat="tees">Graphic Tees &amp; Tops</a></li>
+            <li><a href="#shop?cat=hoodies" data-route="shop" data-cat="hoodies">Bottoms &amp; Fleece</a></li>
+            <li><a href="#collections" data-route="collections">Collections &amp; Archive</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Information</h4>
+          <ul class="footer-links">
+            <li><a href="#our-story" data-route="our-story">Our Story</a></li>
+            <li><a href="#size-guide" data-route="size-guide">Size Guide</a></li>
+            <li><a href="#contact" data-route="contact">Contact &amp; Partnerships</a></li>
+            <li><a href="#account" data-route="account">Account</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Drop Notifications</h4>
+          <p style="color:#9e9e9e; line-height:1.6;">
+            Subscribe for early access to limited-edition drops and archive releases.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email for drop alerts" required />
+            <button type="submit">Join Drop List</button>
+          </form>
+          <div class="form-feedback" id="newsletterFeedback" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Shwelabana. All rights reserved.</span>
+        <span>Johannesburg, South Africa</span>
+      </div>
+
+      <!-- MANDATORY FOOTER CREDIT -->
+      <div class="footer-credit">
+        <a href="https://palexdigital.pages.dev/" target="_blank" rel="noopener noreferrer">Developed By paléXdigital</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT (Routing, Catalog, Cart, Wishlist, Validation)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. PRODUCT DATA (Preserves original slot structure; portfolio items & notes)
+         ---------------------------------------------------------------------- */
+      const PRODUCTS = [
+        {
+          id: 'faith-over-fear-tee',
+          title: 'Tribute Graphic Tee — Heritage Series',
+          price: 120.00,
+          category: 'tees',
+          bestseller: true,
+          image: 'images02.jpg',
+          description: 'Heavyweight streetwear t-shirt featuring archival graphic artwork inspired by South African history, cultural memory, and local iconography. Relaxed boxy fit (exact ZAR pricing and product specifications to be confirmed).'
+        },
+        {
+          id: 'white-graphic-tee',
+          title: 'Tribute Graphic Tee — Archive Print',
+          price: 100.00,
+          category: 'tees',
+          bestseller: true,
+          image: 'images03.jpg',
+          description: 'Contemporary streetwear t-shirt drawing from South African pop-culture memory and liberation heritage with a relaxed boxy silhouette (exact ZAR pricing and product specifications to be confirmed).'
+        },
+        {
+          id: 'gradient-hoodie',
+          title: 'Sun-Faded 6-Panel Cap & Fleece',
+          price: 100.00,
+          category: 'hoodies',
+          bestseller: true,
+          image: 'images04.jpg',
+          description: 'Structured sun-faded wash and streetwear silhouette with geometric heritage and motorsport-inspired details (exact ZAR pricing, sizing, and fabric specs to be confirmed).'
+        },
+        {
+          id: 'grey-graphic-tee',
+          title: 'Cultural Tribute Tee — Iconography',
+          price: 80.00,
+          category: 'tees',
+          bestseller: true,
+          image: 'images05.jpg',
+          description: 'Streetwear t-shirt celebrating South African cultural icons and historical narratives in a relaxed boxy fit (exact ZAR pricing and product specifications to be confirmed).'
+        },
+        {
+          id: 'coffee-graphic-tee',
+          title: 'Shwelabana Camo Belt & Tee Edit',
+          price: 120.00,
+          category: 'tees',
+          bestseller: true,
+          image: 'images06.jpg',
+          description: 'Utilitarian streetwear styling featuring custom camouflage patterning, hardware details, and graphic storytelling (exact ZAR pricing and product specifications to be confirmed).'
+        },
+        {
+          id: 'atelier-leather-varsity',
+          title: 'The Revelation — Streetwear Outerwear',
+          price: 340.00,
+          category: 'outerwear',
+          bestseller: false,
+          image: 'images01.jpg',
+          description: 'Statement outerwear piece from Shwelabana’s Johannesburg streetwear releases, blending cultural storytelling with contemporary cut-and-sew construction (exact ZAR pricing and specs to be confirmed).'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      let state = {
+        route: 'home',
+        category: 'all',
+        sort: 'featured',
+        searchQuery: '',
+        cart: JSON.parse(localStorage.getItem('basics_cart') || '[]'),
+        wishlist: JSON.parse(localStorage.getItem('basics_wishlist') || '[]')
+      };
+
+      const ANNOUNCEMENTS = [
+        'Johannesburg Streetwear — Drop Releases & Archive',
+        'Shwelabana — Die for the kids (Johannesburg, South Africa)',
+        'Cultural Tributes, 6-Panel Caps, Beanies & Camo Belts'
+      ];
+      let announcementIdx = 0;
+
+      function formatUSD(amount) {
+        return '$' + amount.toFixed(2) + ' USD';
+      }
+
+      function savePersistedState() {
+        localStorage.setItem('basics_cart', JSON.stringify(state.cart));
+        localStorage.setItem('basics_wishlist', JSON.stringify(state.wishlist));
+      }
+
+      /* ----------------------------------------------------------------------
+         3. ANNOUNCEMENT BAR CONTROLS
+         ---------------------------------------------------------------------- */
+      const announcementEl = document.getElementById('announcementText');
+      function cycleAnnouncement(dir) {
+        announcementIdx = (announcementIdx + dir + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+        announcementEl.style.opacity = '0';
+        setTimeout(() => {
+          announcementEl.textContent = ANNOUNCEMENTS[announcementIdx];
+          announcementEl.style.opacity = '1';
+        }, 150);
+      }
+
+      document.getElementById('prevAnnouncement').addEventListener('click', () => cycleAnnouncement(-1));
+      document.getElementById('nextAnnouncement').addEventListener('click', () => cycleAnnouncement(1));
+
+      /* ----------------------------------------------------------------------
+         4. PRODUCT CARD RENDERER
+         ---------------------------------------------------------------------- */
+      function createProductCardHTML(product) {
+        const isWished = state.wishlist.includes(product.id);
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${product.image}" alt="${product.title}" loading="lazy" onclick="openProductDetail('${product.id}')" />
+              <button type="button" class="wishlist-toggle ${isWished ? 'active' : ''}" onclick="toggleWishlist('${product.id}', event)" aria-label="Save ${product.title} to wishlist">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+              <button type="button" class="quick-add-btn" onclick="addToCart('${product.id}', 'L')">Quick Add +</button>
+            </div>
+            <h3 class="product-title" onclick="openProductDetail('${product.id}')">${product.title}</h3>
+            <div class="product-price">${formatUSD(product.price)}</div>
+          </article>
+        `;
+      }
+
+      function renderBestsellers() {
+        const grid = document.getElementById('bestsellersGrid');
+        const bestsellers = PRODUCTS.filter(p => p.bestseller);
+        grid.innerHTML = bestsellers.map(createProductCardHTML).join('');
+      }
+
+      function renderShopCatalog() {
+        const grid = document.getElementById('shopCatalogGrid');
+        const countLabel = document.getElementById('productCountLabel');
+        const heading = document.getElementById('shopPageHeading');
+
+        let filtered = [...PRODUCTS];
+
+        if (state.category !== 'all') {
+          filtered = filtered.filter(p => p.category === state.category);
+        }
+
+        if (state.searchQuery.trim() !== '') {
+          const q = state.searchQuery.toLowerCase();
+          filtered = filtered.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q)
+          );
+          heading.textContent = `Search Results for "${state.searchQuery}"`;
+        } else {
+          const titles = {
+            all: 'Shop Latest Drops',
+            tees: 'Graphic Tees & Tops',
+            hoodies: 'Bottoms & Fleece',
+            outerwear: 'Headwear & Accessories'
+          };
+          heading.textContent = titles[state.category] || 'Shop Latest Drops';
+        }
+
+        if (state.sort === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (state.sort === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (state.sort === 'name-asc') {
+          filtered.sort((a, b) => a.title.localeCompare(b.title));
+        }
+
+        document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === state.category);
+        });
+
+        countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align:center; padding:48px 0;">
+              <p style="color:var(--text-secondary); margin-bottom:16px;">No garments matched your current filter.</p>
+              <button type="button" class="btn-solid-dark" onclick="resetCatalogFilters()">Reset Filters</button>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = filtered.map(createProductCardHTML).join('');
+        }
+      }
+
+      window.resetCatalogFilters = function () {
+        state.category = 'all';
+        state.searchQuery = '';
+        state.sort = 'featured';
+        document.getElementById('sortProductsSelect').value = 'featured';
+        renderShopCatalog();
+      };
+
+      /* ----------------------------------------------------------------------
+         5. PRODUCT DETAIL VIEW
+         ---------------------------------------------------------------------- */
+      window.openProductDetail = function (productId) {
+        const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+        const isWished = state.wishlist.includes(product.id);
+        const container = document.getElementById('pdpContainer');
+
+        container.innerHTML = `
+          <div class="pdp-grid">
+            <div class="pdp-image-box">
+              <img src="${product.image}" alt="${product.title}" />
+            </div>
+            <div>
+              <div class="pdp-breadcrumb">
+                <a href="#home" data-route="home">Home</a> / <a href="#shop" data-route="shop">Shop</a> / <span>${product.title}</span>
+              </div>
+              <h1 class="pdp-title">${product.title}</h1>
+              <div class="pdp-price">${formatUSD(product.price)}</div>
+              <p class="pdp-description">${product.description}</p>
+
+              <div class="size-selector-label">
+                <span>Select Size</span>
+                <a href="#size-guide" data-route="size-guide" style="text-decoration:underline; font-weight:400; color:var(--text-secondary);">Size Guide</a>
+              </div>
+              <div class="size-options" id="pdpSizeOptions">
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn" data-size="M">M</button>
+                <button type="button" class="size-btn active" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+              </div>
+
+              <div class="pdp-actions">
+                <button type="button" class="btn-solid-dark" id="pdpAddToBagBtn">Add to Bag — ${formatUSD(product.price)}</button>
+                <button type="button" class="pdp-wishlist-btn" onclick="toggleWishlist('${product.id}', event); openProductDetail('${product.id}');" aria-label="Save to wishlist">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWished ? '#111' : 'none'}" stroke="currentColor" stroke-width="1.6">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="accordion-item open">
+                <button type="button" class="accordion-trigger" onclick="this.parentElement.classList.toggle('open')">
+                  <span>Cultural Context &amp; Craft</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-content">
+                  Rooted in Johannesburg’s contemporary creative scene, Shwelabana pairs South African historical and pop-cultural references with garment treatments and hardware details (exact fabric weight and composition to be confirmed).
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" onclick="this.parentElement.classList.toggle('open')">
+                  <span>Drops, Shipping &amp; Returns</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-content">
+                  Drop-based releases from Johannesburg, South Africa. Exact shipping, returns, and exchange policies are to be confirmed.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        let selectedSize = 'L';
+        container.querySelectorAll('.size-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            container.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = btn.dataset.size;
+          });
+        });
+
+        document.getElementById('pdpAddToBagBtn').addEventListener('click', () => {
+          addToCart(product.id, selectedSize);
+        });
+
+        window.location.hash = `product/${product.id}`;
+      };
+
+      /* ----------------------------------------------------------------------
+         6. CART & WISHLIST MANAGEMENT
+         ---------------------------------------------------------------------- */
+      window.addToCart = function (productId, size = 'L') {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+
+        const existing = state.cart.find(item => item.id === productId && item.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: productId, size, qty: 1 });
+        }
+
+        savePersistedState();
+        updateCartUI();
+        openDrawer('cartDrawer');
+      };
+
+      window.updateCartQty = function (index, delta) {
+        if (!state.cart[index]) return;
+        state.cart[index].qty += delta;
+        if (state.cart[index].qty <= 0) {
+          state.cart.splice(index, 1);
+        }
+        savePersistedState();
+        updateCartUI();
+      };
+
+      function updateCartUI() {
+        const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('cartBadge');
+        badge.textContent = totalQty;
+        badge.classList.toggle('hidden', totalQty === 0);
+        document.getElementById('drawerCartCount').textContent = totalQty;
+
+        const container = document.getElementById('cartItemsContainer');
+        const subtotalEl = document.getElementById('cartSubtotal');
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `<p style="color:var(--text-secondary); font-size:0.85rem; text-align:center; padding:40px 0;">Your shopping bag is currently empty.</p>`;
+          subtotalEl.textContent = '$0.00 USD';
+          return;
+        }
+
+        let subtotal = 0;
+        container.innerHTML = state.cart.map((item, idx) => {
+          const product = PRODUCTS.find(p => p.id === item.id);
+          if (!product) return '';
+          subtotal += product.price * item.qty;
+          return `
+            <div class="cart-item">
+              <img src="${product.image}" alt="${product.title}" />
+              <div class="cart-item-info">
+                <div class="cart-item-title">${product.title}</div>
+                <div class="cart-item-meta">Size: ${item.size} &middot; ${formatUSD(product.price)}</div>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" onclick="updateCartQty(${idx}, -1)" aria-label="Decrease quantity">&minus;</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button type="button" class="qty-btn" onclick="updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        subtotalEl.textContent = formatUSD(subtotal);
+      }
+
+      window.toggleWishlist = function (productId, event) {
+        if (event) event.stopPropagation();
+        const idx = state.wishlist.indexOf(productId);
+        if (idx > -1) {
+          state.wishlist.splice(idx, 1);
+        } else {
+          state.wishlist.push(productId);
+        }
+        savePersistedState();
+        updateWishlistUI();
+        renderBestsellers();
+        renderShopCatalog();
+      };
+
+      function updateWishlistUI() {
+        const badge = document.getElementById('wishlistBadge');
+        badge.textContent = state.wishlist.length;
+        badge.classList.toggle('hidden', state.wishlist.length === 0);
+
+        const container = document.getElementById('wishlistItemsContainer');
+        if (state.wishlist.length === 0) {
+          container.innerHTML = `<p style="color:var(--text-secondary); font-size:0.85rem; text-align:center; padding:40px 0;">No saved items yet. Click the heart icon on any piece to save it here.</p>`;
+          return;
+        }
+
+        container.innerHTML = state.wishlist.map(id => {
+          const p = PRODUCTS.find(prod => prod.id === id);
+          if (!p) return '';
+          return `
+            <div class="cart-item">
+              <img src="${p.image}" alt="${p.title}" />
+              <div class="cart-item-info">
+                <div class="cart-item-title">${p.title}</div>
+                <div class="cart-item-meta">${formatUSD(p.price)}</div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                  <button type="button" class="btn-solid-dark" style="padding:6px 12px; font-size:0.72rem;" onclick="addToCart('${p.id}', 'L')">Move to Bag</button>
+                  <button type="button" style="font-size:0.72rem; color:var(--text-muted); text-decoration:underline;" onclick="toggleWishlist('${p.id}')">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ----------------------------------------------------------------------
+         7. DRAWER & SEARCH OVERLAY CONTROLS
+         ---------------------------------------------------------------------- */
+      const backdrop = document.getElementById('drawerBackdrop');
+
+      function closeAllDrawers() {
+        document.querySelectorAll('.side-drawer').forEach(d => d.classList.remove('open'));
+        backdrop.classList.remove('open');
+      }
+
+      function openDrawer(drawerId) {
+        closeAllDrawers();
+        const drawer = document.getElementById(drawerId);
+        if (drawer) {
+          drawer.classList.add('open');
+          backdrop.classList.add('open');
+        }
+      }
+
+      backdrop.addEventListener('click', closeAllDrawers);
+      document.getElementById('openCartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
+      document.getElementById('closeCartBtn').addEventListener('click', closeAllDrawers);
+      document.getElementById('openWishlistBtn').addEventListener('click', () => openDrawer('wishlistDrawer'));
+      document.getElementById('closeWishlistBtn').addEventListener('click', closeAllDrawers);
+      document.getElementById('openMobileMenu').addEventListener('click', () => openDrawer('mobileNavDrawer'));
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', closeAllDrawers);
+
+      // Search Overlay
+      const searchOverlay = document.getElementById('searchOverlay');
+      const searchInput = document.getElementById('headerSearchInput');
+
+      document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+        searchOverlay.classList.toggle('active');
+        if (searchOverlay.classList.contains('active')) {
+          searchInput.focus();
+        }
+      });
+
+      document.getElementById('closeSearchBtn').addEventListener('click', () => {
+        searchOverlay.classList.remove('active');
+      });
+
+      document.getElementById('headerSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.searchQuery = searchInput.value;
+        state.category = 'all';
+        searchOverlay.classList.remove('active');
+        window.location.hash = 'shop';
+        renderShopCatalog();
+      });
+
+      // Category Pills & Sort Listeners
+      document.querySelectorAll('#categoryFilterPills .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          state.searchQuery = '';
+          renderShopCatalog();
+        });
+      });
+
+      document.getElementById('sortProductsSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderShopCatalog();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. HASH ROUTER & BROWSER HISTORY SUPPORT
+         ---------------------------------------------------------------------- */
+      window.navigateTo = function (route, params = {}) {
+        closeAllDrawers();
+        if (params.cat) {
+          state.category = params.cat;
+          state.searchQuery = '';
+        }
+        window.location.hash = params.cat ? `${route}?cat=${params.cat}` : route;
+      };
+
+      function handleRouteChange() {
+        const rawHash = window.location.hash.replace(/^#/, '') || 'home';
+        const [pathPart, queryPart] = rawHash.split('?');
+
+        if (queryPart) {
+          const urlParams = new URLSearchParams(queryPart);
+          if (urlParams.has('cat')) {
+            state.category = urlParams.get('cat');
+            state.searchQuery = '';
+          }
+        }
+
+        let targetView = 'home';
+
+        if (pathPart.startsWith('product/')) {
+          const prodId = pathPart.split('/')[1];
+          targetView = 'product';
+          const container = document.getElementById('pdpContainer');
+          if (!container.innerHTML.trim()) {
+            openProductDetail(prodId);
+          }
+        } else if (['home', 'shop', 'collections', 'our-story', 'size-guide', 'contact', 'account'].includes(pathPart)) {
+          targetView = pathPart;
+        }
+
+        state.route = targetView;
+
+        document.querySelectorAll('.page-view').forEach(view => {
+          view.classList.toggle('active', view.id === `view-${targetView}`);
+        });
+
+        document.querySelectorAll('.nav-left .nav-link').forEach(link => {
+          link.classList.toggle('active', link.dataset.route === targetView);
+        });
+
+        if (targetView === 'shop') {
+          renderShopCatalog();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.addEventListener('click', (e) => {
+        const routeTrigger = e.target.closest('[data-route]');
+        if (routeTrigger) {
+          const cat = routeTrigger.dataset.cat;
+          if (cat) {
+            state.category = cat;
+            state.searchQuery = '';
+          }
+          closeAllDrawers();
+        }
+      });
+
+      window.addEventListener('hashchange', handleRouteChange);
+
+      /* ----------------------------------------------------------------------
+         9. FORM VALIDATION (Contact, Account, Newsletter, Checkout)
+         ---------------------------------------------------------------------- */
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+        const feedback = document.getElementById('contactFeedback');
+
+        if (!name || !email || !message) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Please complete all required fields before submitting.';
+          return;
+        }
+        if (!isValidEmail(email)) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Please enter a valid email address.';
+          return;
+        }
+
+        feedback.className = 'form-feedback success';
+        feedback.textContent = 'Thank you. Your message has been noted for Shwelabana.';
+        this.reset();
+      });
+
+      document.getElementById('accountForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('accountEmail').value.trim();
+        const password = document.getElementById('accountPassword').value;
+        const feedback = document.getElementById('accountFeedback');
+
+        if (!isValidEmail(email) || password.length < 6) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Enter a valid email address and a password of at least 6 characters.';
+          return;
+        }
+
+        feedback.className = 'form-feedback success';
+        feedback.textContent = 'Credentials validated. Connect your commerce backend or auth provider to complete live login.';
+      });
+
+      document.getElementById('newsletterForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        const feedback = document.getElementById('newsletterFeedback');
+
+        if (!isValidEmail(email)) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Please enter a valid email address.';
+          return;
+        }
+
+        feedback.className = 'form-feedback success';
+        feedback.textContent = 'Thank you. You are on the Shwelabana drop notification list.';
+        this.reset();
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const feedback = document.getElementById('checkoutFeedback');
+        if (state.cart.length === 0) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Add at least one item to your bag before checking out.';
+          return;
+        }
+        feedback.className = 'form-feedback success';
+        feedback.textContent = 'Bag prepared. Active checkout and payment gateway integration are to be confirmed.';
+      });
+
+      /* ----------------------------------------------------------------------
+         10. INITIALIZATION
+         ---------------------------------------------------------------------- */
+      renderBestsellers();
+      renderShopCatalog();
+      updateCartUI();
+      updateWishlistUI();
+      handleRouteChange();
+    })();
+  </script>
+</body>
+</html>
